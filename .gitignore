@@ -1,0 +1,41 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# PyInstaller build files
+build/
+dist/
+*.exe
+*.spec
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Local images and output
+test_images/
+resized/
+output/
+
+# Logs
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
