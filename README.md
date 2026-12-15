@@ -1,16 +1,18 @@
 # ImageResizer
 
-[![GitHub Release](https://img.shields.io/github/v/release/Sleepwalker177/ImageResizer)](https://github.com/Sleepwalker177/ImageResizer/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Sleepwalker177/ImageResizer/total)](https://github.com/Sleepwalker177/ImageResizer/releases)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/Platform-Windows%2011-0078D4)
-![Python](https://img.shields.io/badge/Python-3.13-3776AB)
+[![Release](https://img.shields.io/github/v/release/Sleepwalker177/ImageResizer?style=flat-square&logo=github&label=Release)](https://github.com/Sleepwalker177/ImageResizer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Sleepwalker177/ImageResizer/total?style=flat-square&label=Downloads)](https://github.com/Sleepwalker177/ImageResizer/releases)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE)
+![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=flat-square)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 
 **A lightweight, offline batch image resizing application for Windows.**
 
 一款基于 Python、Pillow 和 Tkinter 开发的 Windows 本地批量图片像素调整工具。默认固定宽度 **640 px**，自动等比例计算高度（整数像素舍入除外）。
 
-[下载最新版 / Download](https://github.com/Sleepwalker177/ImageResizer/releases/latest) · [历史版本 / Releases](https://github.com/Sleepwalker177/ImageResizer/releases) · [问题反馈 / Issues](https://github.com/Sleepwalker177/ImageResizer/issues)
+[![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-EXE-0078D4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sleepwalker177/ImageResizer/releases/latest/download/ImageResizer.exe)
+
+[最新版 / Latest Release](https://github.com/Sleepwalker177/ImageResizer/releases/latest) · [历史版本 / Releases](https://github.com/Sleepwalker177/ImageResizer/releases) · [问题反馈 / Issues](https://github.com/Sleepwalker177/ImageResizer/issues)
 
 ## Features | 功能特性
 
@@ -50,10 +52,10 @@
 ## Download | 下载与安装
 
 1. 打开 [GitHub Releases](https://github.com/Sleepwalker177/ImageResizer/releases/latest)。
-2. 从 Assets 下载 `ImageResizer.exe`。
+2. 从 Assets 下载 [`ImageResizer.exe`](https://github.com/Sleepwalker177/ImageResizer/releases/latest/download/ImageResizer.exe)。
 3. 双击运行，无需额外安装 Python 或 Pillow。
 
-首个正式版本为 v1.0.0；首次 Release 发布前，下载入口可能尚不可用。
+首个正式版本为 v1.0.0。可通过页面顶部的下载按钮获取最新版本的 EXE，也可在 Release 页面查看发布说明及其他附件。
 
 ### System requirements | 系统要求
 
@@ -204,9 +206,9 @@ All image processing is performed locally. The application does not upload image
 
 ## Author | 开发者
 
-- **Developer:** 羽中
+- **Developer:** Sleepwalker177
 - **GitHub:** [@Sleepwalker177](https://github.com/Sleepwalker177)
-- **Copyright:** Copyright © 2026 羽中
+- **Copyright:** Copyright © 2026 Sleepwalker177
 
 ## License | 开源许可证
 
