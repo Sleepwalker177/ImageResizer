@@ -1,10 +1,40 @@
 # -*- coding: utf-8 -*-
+# ============================================================
+# Project: ImageResizer
+# Version: 1.0.0
+# Author: 羽中
+# Copyright (C) 2026 羽中
+# License: GNU General Public License v3.0
+# SPDX-License-Identifier: GPL-3.0-only
+# Repository: https://github.com/Sleepwalker177/ImageResizer
+# ============================================================
+#
+# This program is free software: you can redistribute it
+# and/or modify it under the terms of the GNU General
+# Public License, version 3, as published by the
+# Free Software Foundation.
+#
+# This program is distributed in the hope that it will
+# be useful, but WITHOUT ANY WARRANTY; without even
+# the implied warranty of MERCHANTABILITY or FITNESS
+# FOR A PARTICULAR PURPOSE.
+#
+# See the GNU General Public License for more details.
+# ============================================================
 """Windows 本地批量图片调整工具。依赖 Pillow；界面使用 Tkinter。"""
-from pathlib import Path
+APP_NAME = "ImageResizer"
+APP_VERSION = "1.0.0"
+APP_AUTHOR = "羽中"
+APP_COPYRIGHT = "Copyright © 2026 羽中"
+APP_WEBSITE = "https://github.com/Sleepwalker177/ImageResizer"
+
 import queue
 import threading
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+import webbrowser
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
 from PIL import Image, ImageOps
 
 MODES = ("限制最大宽高", "等比缩放并填充", "等比缩放并裁剪", "固定宽度", "固定高度")
@@ -83,7 +113,27 @@ def process_one(path, output, width, height, mode, quality):
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("批量图片像素调整")
+        root.title(f"{APP_NAME} v{APP_VERSION} - 批量图片像素调整")
+        menubar = tk.Menu(root)
+        help_menu = tk.Menu(menubar, tearoff=0)
+        help_menu.add_command(
+            label="关于 ImageResizer",
+            command=self.show_about
+        )
+        help_menu.add_command(
+            label="GitHub 项目主页",
+            command=lambda: webbrowser.open(APP_WEBSITE)
+        )
+        help_menu.add_separator()
+        help_menu.add_command(
+            label="退出",
+            command=self.close
+        )
+        menubar.add_cascade(
+            label="帮助",
+            menu=help_menu
+        )
+        root.config(menu=menubar)
         root.geometry("760x600")
         root.minsize(640, 500)
         self.files = []
@@ -206,7 +256,22 @@ class App:
         self.append("—— 开始新任务 ——")
         threading.Thread(target=self.worker, args=(tuple(self.files), output, w, h, mode, q),
                          daemon=True).start()
-
+        
+    def show_about(self):
+        messagebox.showinfo(
+            f"关于 {APP_NAME}",
+            f"{APP_NAME} v{APP_VERSION}\n\n"
+            f"轻量级本地批量图片调整工具\n\n"
+            f"开发者：{APP_AUTHOR}\n"
+            f"{APP_COPYRIGHT}\n\n"
+            f"技术架构：\n"
+            f"Python + Pillow + Tkinter\n\n"
+            f"开源许可证：GNU GPL v3.0\n"
+            f"License: GPL-3.0-only\n\n"
+            f"项目主页：\n{APP_WEBSITE}",
+            parent=self.root
+        )
+        
     def worker(self, files, output, w, h, mode, q):
         ok = 0
         for i, path in enumerate(files, 1):
